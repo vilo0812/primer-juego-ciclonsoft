@@ -1,25 +1,30 @@
-[gd_scene load_steps=4 format=3 uid="uid://cngdpfsob6k8b"]
+[gd_scene load_steps=6 format=3 uid="uid://cngdpfsob6k8b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_41fuy"]
-size = Vector2(1727, 47)
+size = Vector2(3789, 47)
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_garg2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_garg2"]
 size = Vector2(441.5, 20.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4wk56"]
+size = Vector2(401, 1128)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_fo0k5"]
+
 [node name="Game" type="Node2D"]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(286.5, 324.5)
+position = Vector2(543.5, 324.5)
 shape = SubResource("RectangleShape2D_41fuy")
 one_way_collision = true
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
-position = Vector2(287.5, 325.25)
-scale = Vector2(1725, 46.5)
+position = Vector2(543.5, 325.25)
+scale = Vector2(3787, 46.5)
 texture = SubResource("PlaceholderTexture2D_garg2")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="."]
@@ -76,3 +81,29 @@ texture = SubResource("PlaceholderTexture2D_garg2")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D6"]
 position = Vector2(284, -61)
 shape = SubResource("RectangleShape2D_garg2")
+
+[node name="StaticBody2D7" type="StaticBody2D" parent="."]
+position = Vector2(-1443, 272)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D7"]
+position = Vector2(-109.5, -536)
+shape = SubResource("RectangleShape2D_4wk56")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D7"]
+position = Vector2(-108.375, -533.875)
+scale = Vector2(399.25, 1124.25)
+texture = SubResource("PlaceholderTexture2D_fo0k5")
+
+[node name="StaticBody2D7" type="StaticBody2D" parent="StaticBody2D7"]
+position = Vector2(4182, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D7/StaticBody2D7"]
+position = Vector2(-109.5, -536)
+shape = SubResource("RectangleShape2D_4wk56")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D7/StaticBody2D7"]
+position = Vector2(-108.375, -533.875)
+scale = Vector2(399.25, 1124.25)
+texture = SubResource("PlaceholderTexture2D_fo0k5")

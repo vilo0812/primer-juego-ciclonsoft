@@ -5,31 +5,49 @@
 [sub_resource type="GDScript" id="GDScript_l1474"]
 script/source = "extends CharacterBody2D
 
-@export var speed:= 600.0
+#Variables: movimiento, mivimiento del dash, 
+var normalSpeed:= 460.0
+var push:= 1700.0
+var speed:float
 const JUMP_VELOCITY:= -550.0
-var is_facing_right:= true
+var direction:= 0.0
 var jump_cont: int = 0
-var optionJump=1
+var optionJump=2
+var slideWall:= 100 
+var is_facing_right:= true
+var isWallSliding:= false
+var pushDuration:= 0.3
+var cooldownDash = 1000
+var lastDash = Time.get_ticks_msec()
+var directionDash:float
 
 func _physics_process(delta):
-	
+	move_x()
+	#Velocidad del dash desde la pared
+	if dashJump():
+		direction = directionDash
+		pass
+	else:
+		speed= normalSpeed
 	#Linea exclusiva para el salto doble o multiple
 	if is_on_floor():
 		jump_cont = 1
-		
+		speed= normalSpeed
 	#aquí se determina el tipo de salto
 	if optionJump == 1:
 		doubelJump()
+		wallSlide(delta)
 	elif optionJump == 2:
 		multipleJump()
+		wallSlide(delta)
 	else:
-		multipleJump()
+		jumpOnlyOne()
 		
 	#Caida del personaje tras saltar y avitar la aceleración infinita por salto
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	move_x()
+	
 	flip()
 	move_and_slide()
 	
@@ -38,6 +56,36 @@ func jumpOnlyOne():
 	# Acción de saltar y limitar saltos en el aire.
 	if Input.is_action_just_pressed(\"move_jump\") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+
+#Funciones para salto/dash desde pared
+func dashJump():
+	return not $Timer.is_stopped()
+func startDash():
+	var timeNow = Time.get_ticks_msec()
+	if (timeNow - lastDash) < cooldownDash:
+		return
+	directionDash=direction * (-1)
+	lastDash = timeNow
+	$Timer.wait_time = pushDuration
+	$Timer.start()
+func _input(event):
+	if isWallSliding:
+		speed = push
+		startDash()
+
+#Función para deslizarce en pared
+func wallSlide(delta):
+	if is_on_wall() and not is_on_floor():
+		if Input.is_action_just_pressed(\"move_left\") or Input.is_action_just_pressed(\"move_right\"):
+			isWallSliding = true
+	else:
+		isWallSliding = false
+		
+	if isWallSliding:
+		velocity.y += (slideWall * delta)
+		velocity.y = min(velocity.y, slideWall)
+		var direction := Input.get_axis(\"move_left\", \"move_right\")
+		velocity.x = direction * speed
 
 
 #Funcion para salto doble
@@ -53,12 +101,14 @@ func multipleJump():
 	#Acción de saltar dos veces
 	if Input.is_action_just_pressed(\"move_jump\") and jump_cont < 5:
 		velocity.y = JUMP_VELOCITY
+		if not is_on_floor():
+			velocity.y = JUMP_VELOCITY
 		jump_cont +=1
 
 
 # Funcion para movimiento horizontal
 func move_x():
-	var direction := Input.get_axis(\"move_left\", \"move_right\")
+	direction = Input.get_axis(\"move_left\", \"move_right\")
 	velocity.x = direction * speed
 
 
@@ -103,3 +153,5 @@ shape = SubResource("CircleShape2D_kpjcp")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(1.35, 1.35)
+
+[node name="Timer" type="Timer" parent="."]
